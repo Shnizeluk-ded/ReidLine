@@ -15,7 +15,10 @@ public class Inventory : MonoBehaviour
 
     public bool CanPlaceItem(ItemInstance item, Vector2Int position)
     {
-        if(position.x < 0 || position.y < 0) return false;
+        if (position.x < 0 || position.y < 0)
+        {
+            return false;
+        }
 
         var itemData = item.GetItemData();
 
@@ -26,13 +29,18 @@ public class Inventory : MonoBehaviour
 
         foreach (var i in items)
         {
+
             if (item.GetId() == i.GetId())
                 continue;
             if(!(itemData.width + position.x <= i.GetItemPosition().x
                 || position.x >= i.GetItemPosition().x + i.GetItemData().width
                 || position.y >= i.GetItemPosition().y + i.GetItemData().height
                 || itemData.height + position.y <= i.GetItemPosition().y))
+            {
+
                 return false;
+            }
+                
         }
         return true;
     }

@@ -18,8 +18,6 @@ public class PlayerGun : MonoBehaviour
     private float lastShotTime;
     private Coroutine shootCoroutine;
 
-    public bool IsFiring => Time.time < lastShotTime + fireHoldTime;
-
     private void Start()
     {
         defaultSprite = spriteRenderer.sprite;
@@ -62,5 +60,10 @@ public class PlayerGun : MonoBehaviour
 
         spriteRenderer.sprite = defaultSprite;
         shootCoroutine = null;
+    }
+
+    public bool IsFiring()
+    {
+        return Time.time < lastShotTime + fireHoldTime;
     }
 }

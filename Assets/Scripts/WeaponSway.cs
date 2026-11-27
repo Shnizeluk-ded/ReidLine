@@ -23,7 +23,7 @@ public class WeaponSway : MonoBehaviour
     private void Update()
     {
         float speed = player.HorizontalSpeed;
-        bool swaying = speed > 0.1f && player.IsGrounded && !gun.IsFiring;
+        bool swaying = speed > 0.1f && player.IsGrounded && !gun.IsFiring();
 
         Vector3 offset = Vector3.zero;
 

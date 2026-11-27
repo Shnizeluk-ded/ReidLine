@@ -16,7 +16,7 @@ public class PlayerRunUI : MonoBehaviour
     private void Start()
     {
         if (player != null)
-            UpdateHealth(player.CurrentHealth, player.MaxHealth);
+            UpdateHealth(player.CurrentHealth(), player.MaxHealth());
     }
 
     private void OnDisable()

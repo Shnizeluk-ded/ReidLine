@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class Room : MonoBehaviour
 {
-    [SerializeField] private GameObject[] closedWalls; // N, E, S, W
+    [SerializeField] private GameObject[] closedWalls; // NESW
     [SerializeField] private GameObject[] openWalls;
     [SerializeField] private GameObject[] doors;
 

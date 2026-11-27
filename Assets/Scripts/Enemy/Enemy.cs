@@ -5,25 +5,34 @@ using UnityEngine.AI;
 
 public class Enemy : MonoBehaviour
 {
-    private enum State { Idle, Chase, Attack, Pain }
+    private enum State 
+    { 
+        Idle, 
+        Chase, 
+        Attack, 
+        Pain 
+    }
 
     public static event Action<Vector3> PlayerShot;
-    public static void NotifyPlayerShot(Vector3 pos) => PlayerShot?.Invoke(pos);
+    public static void NotifyPlayerShot(Vector3 pos) 
+    {
+        PlayerShot?.Invoke(pos);
+    }
 
-    [SerializeField] private float health = 100f;
-    [SerializeField, Range(0f, 1f)] private float painChance = 0.5f;
-    [SerializeField] private float painDuration = 0.4f;
+    [SerializeField] private float health;
+    [SerializeField, Range(0f, 1f)] private float painChance;
+    [SerializeField] private float painDuration;
 
-    [SerializeField] private float chaseSpeed = 3.5f;
-    [SerializeField] private float turnSpeed = 10f;
-    [SerializeField] private float repathInterval = 0.2f;
-    [SerializeField] private float detectionRange = 10f;
-    [SerializeField] private float hearingRange = 25f;
+    [SerializeField] private float chaseSpeed;
+    [SerializeField] private float turnSpeed;
+    [SerializeField] private float repathInterval;
+    [SerializeField] private float detectionRange;
+    [SerializeField] private float hearingRange;
 
-    [SerializeField] private float attackRange = 2f;
-    [SerializeField] private float attackDamage = 15f;
-    [SerializeField] private float attackWindup = 0.3f;
-    [SerializeField] private float attackCooldown = 0.8f;
+    [SerializeField] private float attackRange;
+    [SerializeField] private float attackDamage;
+    [SerializeField] private float attackWindup;
+    [SerializeField] private float attackCooldown;
 
     [SerializeField] private Transform target;
     [SerializeField] private PlayerHealth playerHealth;
@@ -57,10 +66,19 @@ public class Enemy : MonoBehaviour
         if (spriteRenderer != null) originalColor = spriteRenderer.color;
     }
 
-    private void OnEnable() => PlayerShot += OnPlayerShot;
-    private void OnDisable() => PlayerShot -= OnPlayerShot;
+    private void OnEnable()
+    {
+        PlayerShot += OnPlayerShot;
+    } 
+    private void OnDisable()
+    {
+        PlayerShot -= OnPlayerShot;
+    }
 
-    private void Start() => ChangeState(State.Idle);
+    private void Start() 
+    {
+        ChangeState(State.Idle);
+    } 
 
     private void Update()
     {
@@ -148,16 +166,20 @@ public class Enemy : MonoBehaviour
 
         switch (newState)
         {
-            case State.Idle: StopAgent(); break;
-            case State.Chase: ResumeAgent(); repathTimer = 0f; break;
-            case State.Attack: StopAgent(); stateTimer = attackWindup; attackDone = false; break;
-            case State.Pain: StopAgent(); stateTimer = painDuration; break;
+            case State.Idle: StopAgent(); 
+                break;
+            case State.Chase: ResumeAgent(); repathTimer = 0f; 
+                break;
+            case State.Attack: StopAgent(); stateTimer = attackWindup; attackDone = false; 
+                break;
+            case State.Pain: StopAgent(); stateTimer = painDuration; 
+                break;
         }
     }
 
     private void PerformAttack()
     {
-        if (playerHealth == null || playerHealth.IsDead) return;
+        if (playerHealth == null || playerHealth.IsDead()) return;
         if (!TargetInRange(attackRange)) return;
         playerHealth.TakeDamage(attackDamage);
     }

@@ -10,9 +10,6 @@ public class PlayerHealth : MonoBehaviour
 
     public UnityEvent<float, float> onHealthChanged;
 
-    public float CurrentHealth => currentHealth;
-    public float MaxHealth => maxHealth;
-    public bool IsDead => isDead;
 
     private void Awake()
     {
@@ -51,5 +48,18 @@ public class PlayerHealth : MonoBehaviour
         isDead = true;
 
         RunManager.Instance.EndRun();
+    }
+
+    public float CurrentHealth()
+    {
+        return currentHealth;
+    }
+    public float MaxHealth()
+    {
+        return maxHealth;
+    }
+    public bool IsDead()
+    {
+        return isDead;
     }
 }

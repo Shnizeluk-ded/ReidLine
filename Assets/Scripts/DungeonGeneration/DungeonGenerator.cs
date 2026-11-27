@@ -3,175 +3,104 @@ using UnityEngine;
 
 public class DungeonGenerator : MonoBehaviour
 {
-    [SerializeField] private Room[] roomPrefabs;
-    [SerializeField] private float roomSize = 10f;
-    [SerializeField] private int roomCount = 10;
+    public Room[] roomPrefabs;
+    public float roomSize = 10f;
+    public int roomCount = 10;
 
-    // N, E, S, W
-    private static readonly Vector2Int[] Dirs =
-    {
-        new(0, 1),
-        new(1, 0),
-        new(0, -1),
-        new(-1, 0)
+    //NESW
+    Vector2Int[] dirs = {
+        new Vector2Int(0, 1),
+        new Vector2Int(1, 0),
+        new Vector2Int(0, -1),
+        new Vector2Int(-1, 0)
     };
 
-    private static readonly int[] Opposite = { 2, 3, 0, 1 };
+    Dictionary<Vector2Int, Room> rooms = new Dictionary<Vector2Int, Room>();
 
-    private Dictionary<Vector2Int, Room> rooms = new();
-    private System.Random rng;
+    public Room StartRoom;
+    public Room EndRoom;
 
-    public Room StartRoom { get; private set; }
-    public Room EndRoom { get; private set; }
-
-    private void Start()
+    void Start()
     {
         Generate();
     }
 
     public void Generate()
     {
-        Clear();
-
-        StartRoom = GetComponent<Room>();
-
-        if (StartRoom == null || roomPrefabs.Length == 0)
-            return;
-
-        rng = new System.Random();
-
-        StartRoom.GridPos = Vector2Int.zero;
-        StartRoom.Distance = 0;
-        StartRoom.name = "FirstRoom";
-        StartRoom.CloseAllDoors();
-
-        rooms.Add(Vector2Int.zero, StartRoom);
-
-        List<Vector2Int> layout = GenerateLayout();
-
-        SpawnRooms(layout);
-        ConnectDoors();
-        CalculateDistances();
-    }
-
-    private List<Vector2Int> GenerateLayout()
-    {
-        List<Vector2Int> cells = new() { Vector2Int.zero };
-        HashSet<Vector2Int> occupied = new() { Vector2Int.zero };
-
-        int attempts = 10000;
-
-        while (cells.Count < roomCount && attempts-- > 0)
-        {
-            Vector2Int cell = cells[rng.Next(cells.Count)];
-            Vector2Int next = cell + Dirs[rng.Next(4)];
-
-            if (occupied.Contains(next))
-                continue;
-
-            int neighbors = 0;
-
-            foreach (Vector2Int dir in Dirs)
-                if (occupied.Contains(next + dir))
-                    neighbors++;
-
-            if (neighbors > 1)
-                continue;
-
-            occupied.Add(next);
-            cells.Add(next);
-        }
-
-        return cells;
-    }
-
-    private void SpawnRooms(List<Vector2Int> cells)
-    {
-        Vector3 startPosition = StartRoom.transform.position;
-
-        foreach (Vector2Int cell in cells)
-        {
-            if (cell == Vector2Int.zero)
-                continue;
-
-            Room prefab = roomPrefabs[rng.Next(roomPrefabs.Length)];
-
-            Vector3 position = startPosition + new Vector3(
-                cell.x * roomSize,
-                0,
-                cell.y * roomSize
-            );
-
-            Room room = Instantiate(prefab, position, Quaternion.identity, transform);
-
-            room.GridPos = cell;
-            room.Distance = 0;
-            room.name = $"Room {cell.x},{cell.y}";
-            room.CloseAllDoors();
-
-            rooms.Add(cell, room);
-        }
-    }
-
-    private void ConnectDoors()
-    {
-        foreach (var pair in rooms)
-        {
-            Room room = pair.Value;
-
-            for (int i = 0; i < 4; i++)
-            {
-                Vector2Int next = pair.Key + Dirs[i];
-                bool connected = rooms.TryGetValue(next, out Room neighbor);
-
-                room.SetDoor(i, connected);
-
-                if (connected)
-                    neighbor.SetDoor(Opposite[i], true);
-            }
-        }
-    }
-
-    private void CalculateDistances()
-    {
-        Queue<Room> queue = new();
-        HashSet<Vector2Int> visited = new() { StartRoom.GridPos };
-
-        StartRoom.Distance = 0;
-        EndRoom = StartRoom;
-        queue.Enqueue(StartRoom);
-
-        while (queue.Count > 0)
-        {
-            Room current = queue.Dequeue();
-
-            if (current.Distance > EndRoom.Distance)
-                EndRoom = current;
-
-            foreach (Vector2Int dir in Dirs)
-            {
-                Vector2Int next = current.GridPos + dir;
-
-                if (visited.Contains(next) || !rooms.TryGetValue(next, out Room neighbor))
-                    continue;
-
-                visited.Add(next);
-                neighbor.Distance = current.Distance + 1;
-                queue.Enqueue(neighbor);
-            }
-        }
-    }
-
-    private void Clear()
-    {
-        foreach (Room room in rooms.Values)
+        foreach (var room in rooms.Values)
         {
             if (room != null && room != StartRoom)
                 Destroy(room.gameObject);
         }
-
         rooms.Clear();
-        StartRoom = null;
-        EndRoom = null;
+
+        StartRoom = GetComponent<Room>();
+        StartRoom.GridPos = Vector2Int.zero;
+        StartRoom.CloseAllDoors();
+        rooms.Add(Vector2Int.zero, StartRoom);
+
+        List<Vector2Int> cells = new List<Vector2Int>();
+        cells.Add(Vector2Int.zero);
+
+        while (cells.Count < roomCount)
+        {
+            Vector2Int current = cells[Random.Range(0, cells.Count)];
+
+            Vector2Int next = current + dirs[Random.Range(0, 4)];
+
+            
+            if (!rooms.ContainsKey(next))
+            {
+                cells.Add(next);
+                rooms.Add(next, null); 
+            }
+        }
+
+        Vector3 startPos = StartRoom.transform.position;
+
+        foreach (var cell in cells)
+        {
+            if (cell == Vector2Int.zero) continue;
+
+            Room prefab = roomPrefabs[Random.Range(0, roomPrefabs.Length)];
+            Vector3 pos = startPos + new Vector3(cell.x * roomSize, 0, cell.y * roomSize);
+
+            Room room = Instantiate(prefab, pos, Quaternion.identity, transform);
+            room.GridPos = cell;
+            room.CloseAllDoors();
+            room.name = $"Room_{cell.x}_{cell.y}";
+
+            rooms[cell] = room;
+        }
+
+        foreach (var pair in rooms)
+        {
+            Room room = pair.Value;
+            Vector2Int pos = pair.Key;
+
+            for (int i = 0; i < 4; i++)
+            {
+                Vector2Int neighborPos = pos + dirs[i];
+
+                if (rooms.ContainsKey(neighborPos))
+                {
+                    room.SetDoor(i, true); 
+                }
+            }
+        }
+
+        EndRoom = StartRoom;
+        int maxDist = 0;
+
+        foreach (var room in rooms.Values)
+        {
+            int dist = Mathf.Abs(room.GridPos.x) + Mathf.Abs(room.GridPos.y); 
+
+            if (dist > maxDist)
+            {
+                maxDist = dist;
+                EndRoom = room;
+            }
+        }
     }
 }

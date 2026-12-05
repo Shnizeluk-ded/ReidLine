@@ -19,6 +19,8 @@ public class PlayerMoovement : MonoBehaviour
     public float HorizontalSpeed => new Vector3(velocity.x, 0f, velocity.z).magnitude;
     public bool IsGrounded => cc.isGrounded;
 
+    private bool inputEnabled = true;
+
     private void Start()
     {
         Cursor.lockState = CursorLockMode.Locked;
@@ -29,6 +31,17 @@ public class PlayerMoovement : MonoBehaviour
         var kb = Keyboard.current;
         var mouse = Mouse.current;
         if (kb == null || mouse == null) return;
+
+        if (!inputEnabled)
+        {
+            t = 0f;
+            velocity = Vector3.zero;
+
+            vy = cc.isGrounded ? -2f : vy + gravity * Time.deltaTime;
+            cc.Move(Vector3.up * vy * Time.deltaTime);
+
+            return;
+        }
 
         transform.Rotate(0f, mouse.delta.ReadValue().x * turnSpeed, 0f);
 
@@ -51,6 +64,11 @@ public class PlayerMoovement : MonoBehaviour
         vy = cc.isGrounded ? -2f : vy + gravity * Time.deltaTime;
 
         cc.Move((velocity + Vector3.up * vy) * Time.deltaTime);
+    }
+
+    public void SetInputEnabled(bool enabled)
+    {
+        inputEnabled = enabled;
     }
 }
 

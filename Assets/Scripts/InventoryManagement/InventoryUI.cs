@@ -82,6 +82,11 @@ public class InventoryUI : MonoBehaviour
         return otherInventoryUI;
     }
 
+    public void SetInventory(Inventory newInventory)
+    {
+        inventory = newInventory;
+        Refresh();
+    }
 
     private void Update()
     {

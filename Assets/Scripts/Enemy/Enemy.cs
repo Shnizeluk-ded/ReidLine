@@ -49,10 +49,11 @@ public class Enemy : MonoBehaviour
             var player = GameObject.FindGameObjectWithTag("Player");
             if (player != null) target = player.transform;
         }
+
         if (playerHealth == null && target != null)
             playerHealth = target.GetComponent<Player>();
 
-        if (spriteRenderer != null) originalColor = spriteRenderer.color;
+        originalColor = spriteRenderer.color;
     }
 
     private void OnEnable()
@@ -251,4 +252,12 @@ public class Enemy : MonoBehaviour
         if (flashCoroutine != null) StopCoroutine(flashCoroutine);
         flashCoroutine = StartCoroutine(DamageFlash());
     }
+
+    public void SetTarget(Player player)
+{
+    if (player == null) return;
+
+    playerHealth = player;
+    target = player.transform;
+}
 }

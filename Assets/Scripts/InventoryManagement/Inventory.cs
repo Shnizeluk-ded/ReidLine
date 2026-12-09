@@ -85,4 +85,15 @@ public class Inventory : MonoBehaviour
         item.SetItemPosition(newPosition);
         return true;
     }
+
+    //public InventorySaveData GetSaveData()
+    //{
+    //    var data = new InventorySaveData();
+    //    data.items = new ItemSaveData[items.Count];
+    //    for (int i = 0; i < items.Count; i++)
+    //    {
+    //        var itemSaveData = new ItemSaveData();
+    //        itemSaveData.itemId = 
+    //    }
+    //}
 }

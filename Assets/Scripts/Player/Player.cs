@@ -111,21 +111,29 @@ public class Player : MonoBehaviour
 
     public void TakeDamage(float damage)
     {
-        data.TakeDamage(damage);
+        bool damageResult = data.TakeDamage(damage);
+
+        if (!damageResult)
+            return;
+
+        SavePlayer();
 
         if (data.IsDead)
         {
             Die();
             return;
         }
-
         OnHealthChanged?.Invoke(CurrentHealth, MaxHealth);
     }
 
     public void Heal(float amount)
     {
-        data.Heal(amount, config.maxHealth);
+        bool healResult = data.Heal(amount, config.maxHealth);
 
+        if (!healResult)
+            return;
+
+        SavePlayer();
         OnHealthChanged?.Invoke(CurrentHealth, MaxHealth);
     }
 
@@ -201,5 +209,11 @@ public class Player : MonoBehaviour
                 windowController.OpenContainer(container.GetInventory());
             }
         }
+    }
+
+    //Сохранение
+    public void SavePlayer()
+    {
+        saveSystem.SavePlayer(data.GetSaveData());
     }
 }

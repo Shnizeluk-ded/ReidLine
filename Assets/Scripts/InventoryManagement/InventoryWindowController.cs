@@ -9,7 +9,7 @@ public class InventoryWindowController : MonoBehaviour
     [SerializeField] private InputActionReference openInventoryAction;
     [SerializeField] private InputActionReference closeInventoryAction;
 
-    [SerializeField] private PlayerMoovement playerMovement;
+    [SerializeField] private Player player;
 
     [SerializeField] private InventoryUI playerInventoryUI;
     [SerializeField] private InventoryUI containerInventoryUI;
@@ -25,7 +25,7 @@ public class InventoryWindowController : MonoBehaviour
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
 
-        playerMovement.SetInputEnabled(false);
+        player.SetInputEnabled(false);
 
         isInventoryOpen = true;
     }
@@ -38,9 +38,10 @@ public class InventoryWindowController : MonoBehaviour
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
 
-        playerMovement.SetInputEnabled(true);
+        player.SetInputEnabled(true);
 
         isInventoryOpen = false;
+        Debug.Log($"Inventory closed. Cursor: {Cursor.lockState}, Visible: {Cursor.visible}");
     }
 
     private void OnEnable()
@@ -78,7 +79,7 @@ public class InventoryWindowController : MonoBehaviour
 
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
-        playerMovement.SetInputEnabled(false);
+        player.SetInputEnabled(false);
 
         isInventoryOpen = true;
     }

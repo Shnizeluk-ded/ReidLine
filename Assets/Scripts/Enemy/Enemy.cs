@@ -19,40 +19,29 @@ public class Enemy : MonoBehaviour
         PlayerShot?.Invoke(pos);
     }
 
-    [SerializeField] private float health;
-    [SerializeField, Range(0f, 1f)] private float painChance;
-    [SerializeField] private float painDuration;
-
-    [SerializeField] private float chaseSpeed;
-    [SerializeField] private float turnSpeed;
-    [SerializeField] private float repathInterval;
-    [SerializeField] private float detectionRange;
-    [SerializeField] private float hearingRange;
-
-    [SerializeField] private float attackRange;
-    [SerializeField] private float attackDamage;
-    [SerializeField] private float attackWindup;
-    [SerializeField] private float attackCooldown;
-
     [SerializeField] private Transform target;
-    [SerializeField] private PlayerHealth playerHealth;
+    [SerializeField] private Player playerHealth;
     [SerializeField] private SpriteRenderer spriteRenderer;
     [SerializeField] private NavMeshAgent agent;
     [SerializeField] private Room room;
 
-    [SerializeField] private float flashDuration = 0.2f;
-
     private State state;
-    private bool isDead;
     private float stateTimer;
     private float repathTimer;
     private bool attackDone;
     private Color originalColor;
     private Coroutine flashCoroutine;
 
+    [SerializeField] private EnemyConfig config;
+
+    private EnemyData data;
+
     private void Awake()
     {
-        agent.speed = chaseSpeed;
+        data = new EnemyData();
+        data.Initialize(config.maxHealth);
+
+        agent.speed = config.chaseSpeed;
         agent.updateRotation = false;
 
         if (target == null)
@@ -61,7 +50,7 @@ public class Enemy : MonoBehaviour
             if (player != null) target = player.transform;
         }
         if (playerHealth == null && target != null)
-            playerHealth = target.GetComponent<PlayerHealth>();
+            playerHealth = target.GetComponent<Player>();
 
         if (spriteRenderer != null) originalColor = spriteRenderer.color;
     }
@@ -82,7 +71,7 @@ public class Enemy : MonoBehaviour
 
     private void Update()
     {
-        if (isDead) return;
+        if (data.IsDead) return;
 
         switch (state)
         {
@@ -95,35 +84,42 @@ public class Enemy : MonoBehaviour
 
     public void TakeDamage(float damage)
     {
-        if (isDead) return;
+        if (data.IsDead) return;
 
-        health -= damage;
+        data.TakeDamage(damage);
         PlayDamageFlash();
 
-        if (health <= 0f) { Death(); return; }
+        if (data.IsDead)
+        {
+            Death();
+            return;
+        }
 
-        if (UnityEngine.Random.value < painChance) ChangeState(State.Pain);
-        else if (state == State.Idle) ChangeState(State.Chase);
+        if (UnityEngine.Random.value < config.painChance)
+            ChangeState(State.Pain);
+        else if (state == State.Idle)
+            ChangeState(State.Chase);
     }
 
     public void SetRoom(Room room) => this.room = room;
 
     private void UpdateIdle()
     {
-        if (TargetInRange(detectionRange)) ChangeState(State.Chase);
+        if (TargetInRange(config.detectionRange))
+            ChangeState(State.Chase);
     }
 
     private void UpdateChase()
     {
         if (target == null) { ChangeState(State.Idle); return; }
-        if (TargetInRange(attackRange)) { ChangeState(State.Attack); return; }
+        if (TargetInRange(config.attackRange)) { ChangeState(State.Attack); return; }
         if (!agent.isOnNavMesh) return;
 
         repathTimer -= Time.deltaTime;
         if (repathTimer <= 0f)
         {
             agent.SetDestination(target.position);
-            repathTimer = repathInterval;
+            repathTimer = config.repathInterval;
         }
 
         FaceDirection(agent.desiredVelocity);
@@ -135,7 +131,11 @@ public class Enemy : MonoBehaviour
 
         FaceDirection(DirectionToTarget());
 
-        if (!TargetInRange(attackRange)) { ChangeState(State.Chase); return; }
+        if (!TargetInRange(config.attackRange))
+        {
+            ChangeState(State.Chase);
+            return;
+        }
 
         stateTimer -= Time.deltaTime;
 
@@ -145,7 +145,7 @@ public class Enemy : MonoBehaviour
             {
                 PerformAttack();
                 attackDone = true;
-                stateTimer = attackCooldown;
+                stateTimer = config.attackCooldown;
             }
         }
         else if (stateTimer <= 0f)
@@ -168,32 +168,38 @@ public class Enemy : MonoBehaviour
         {
             case State.Idle: StopAgent(); 
                 break;
-            case State.Chase: ResumeAgent(); repathTimer = 0f; 
+            case State.Chase:
+                ResumeAgent();
+                repathTimer = 0f;
                 break;
-            case State.Attack: StopAgent(); stateTimer = attackWindup; attackDone = false; 
+            case State.Attack:
+                StopAgent();
+                stateTimer = config.attackWindup;
+                attackDone = false;
                 break;
-            case State.Pain: StopAgent(); stateTimer = painDuration; 
+            case State.Pain:
+                StopAgent();
+                stateTimer = config.painDuration;
                 break;
         }
     }
 
     private void PerformAttack()
     {
-        if (playerHealth == null || playerHealth.IsDead()) return;
-        if (!TargetInRange(attackRange)) return;
-        playerHealth.TakeDamage(attackDamage);
+        if (playerHealth == null) return;
+        if (!TargetInRange(config.attackRange)) return;
+        playerHealth.TakeDamage(config.attackDamage);
     }
 
     private void OnPlayerShot(Vector3 shotPosition)
     {
-        if (isDead || state != State.Idle) return;
-        if (Vector3.Distance(transform.position, shotPosition) <= hearingRange)
+        if (data.IsDead || state != State.Idle) return;
+        if (Vector3.Distance(transform.position, shotPosition) <= config.hearingRange)
             ChangeState(State.Chase);
     }
 
     private void Death()
     {
-        isDead = true;
         StopAgent();
         room?.EnemyDied();
         Destroy(gameObject);
@@ -228,13 +234,13 @@ public class Enemy : MonoBehaviour
         direction.y = 0f;
         if (direction.sqrMagnitude < 0.001f) return;
         var look = Quaternion.LookRotation(direction);
-        transform.rotation = Quaternion.Slerp(transform.rotation, look, turnSpeed * Time.deltaTime);
+        transform.rotation = Quaternion.Slerp(transform.rotation, look, config.turnSpeed * Time.deltaTime);
     }
 
     private IEnumerator DamageFlash()
     {
         spriteRenderer.color = Color.red;
-        yield return new WaitForSeconds(flashDuration);
+        yield return new WaitForSeconds(config.flashDuration);
         spriteRenderer.color = originalColor;
         flashCoroutine = null;
     }

@@ -138,11 +138,11 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6788045493856703479}
+  - component: {fileID: 9066740538175421926}
+  - component: {fileID: 722755660090793076}
   - component: {fileID: 1705295463920437739}
   - component: {fileID: 4447689132163459928}
   - component: {fileID: 3310366432966202303}
-  - component: {fileID: 2805822709534808654}
-  - component: {fileID: 6563277327232704258}
   - component: {fileID: 3496880405618921415}
   m_Layer: 0
   m_Name: Player
@@ -167,6 +167,50 @@ Transform:
   - {fileID: 6132660707383031224}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &9066740538175421926
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3957439090343374601}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b21c4db79bcbab44b9e63d07a58276f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Player
+  config: {fileID: 11400000, guid: d851ba5e69c2fa0468b50f96cea6ed32, type: 2}
+  cc: {fileID: 3496880405618921415}
+  spriteRenderer: {fileID: 9123979809273133752}
+  shootSprite: {fileID: 1712616912, guid: dd1cf41736ec2ce479c2c0e6b7ccc840, type: 3}
+  defaultSprite: {fileID: -2065206719, guid: dd1cf41736ec2ce479c2c0e6b7ccc840, type: 3}
+  playerCamera: {fileID: 6132660707383031224}
+  interactAction: {fileID: -7385158062115660553, guid: 2eb7c75ea84e78f4ca76390c6bb2d2e5, type: 3}
+  windowController: {fileID: 0}
+--- !u!114 &722755660090793076
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3957439090343374601}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b133f276f57d74d49a25ca2f1725c13c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Inventory
+  inventoryWidth: 14
+  inventoryHeight: 14
+  items:
+  - itemData: {fileID: 11400000, guid: 074211362b4b6ab488df768218bf4e44, type: 2}
+    position: {x: 0, y: 0}
+    id: 0
+  - itemData: {fileID: 11400000, guid: 074211362b4b6ab488df768218bf4e44, type: 2}
+    position: {x: 1, y: 0}
+    id: 1
+  - itemData: {fileID: 11400000, guid: 074211362b4b6ab488df768218bf4e44, type: 2}
+    position: {x: 2, y: 0}
+    id: 2
 --- !u!33 &1705295463920437739
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -247,38 +291,6 @@ CapsuleCollider:
   m_Height: 2
   m_Direction: 1
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &2805822709534808654
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3957439090343374601}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c6be2888e22177e46b1e197c1f24ce99, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerMoovement
-  maxSpeed: 15
-  accelTime: 0.3
-  decelTime: 0.25
-  turnSpeed: 0.1
-  gravity: -20
-  cc: {fileID: 3496880405618921415}
---- !u!114 &6563277327232704258
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3957439090343374601}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7a13634b8f9683e48a31441de1a31cc2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
-  maxHealth: 100
-  currentHealth: 0
 --- !u!143 &3496880405618921415
 CharacterController:
   m_ObjectHideFlags: 0
@@ -404,7 +416,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 105536495728719257}
-  - component: {fileID: 2093174898035582533}
   - component: {fileID: 8965521178684673835}
   m_Layer: 6
   m_Name: Gun
@@ -429,23 +440,6 @@ Transform:
   - {fileID: 5287168807772391059}
   m_Father: {fileID: 1157911990124098643}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2093174898035582533
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5475705490018961775}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5a89f966e6476a142804730405c1f083, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerGun
-  damage: 1
-  fireHoldTime: 0.25
-  spriteRenderer: {fileID: 9123979809273133752}
-  ShootSprite: {fileID: 1712616912, guid: dd1cf41736ec2ce479c2c0e6b7ccc840, type: 3}
-  shootSpriteTime: 0.05
 --- !u!114 &8965521178684673835
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -458,8 +452,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 859bc8eb158ed6549be5ce0250027de4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WeaponSway
-  player: {fileID: 2805822709534808654}
-  gun: {fileID: 2093174898035582533}
+  player: {fileID: 9066740538175421926}
   amplitudeX: 0.07
   amplitudeY: 0.03
   cyclesPerMeter: 0.1
@@ -617,7 +610,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a04cfb96f88843b4aa755a538bacc948, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HeadBob
-  player: {fileID: 2805822709534808654}
+  player: {fileID: 9066740538175421926}
   bobAmplitude: 0.15
   stepsPerMeter: 0.2
   returnSpeed: 8

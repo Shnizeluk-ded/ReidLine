@@ -2,8 +2,7 @@ using UnityEngine;
 
 public class WeaponSway : MonoBehaviour
 {
-    [SerializeField] private PlayerMoovement player;
-    [SerializeField] private PlayerGun gun;
+    [SerializeField] private Player player;
 
     [Header("Sway")]
     [SerializeField] private float amplitudeX = 0.08f;     
@@ -23,7 +22,7 @@ public class WeaponSway : MonoBehaviour
     private void Update()
     {
         float speed = player.HorizontalSpeed;
-        bool swaying = speed > 0.1f && player.IsGrounded && !gun.IsFiring();
+        bool swaying = speed > 0.1f && player.IsGrounded && !player.IsFiring();
 
         Vector3 offset = Vector3.zero;
 

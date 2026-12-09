@@ -206,24 +206,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: becca37b6022ee84187301e367b1eb1b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
-  health: 10
-  painChance: 0.5
-  painDuration: 0.4
-  chaseSpeed: 5
-  turnSpeed: 15
-  repathInterval: 0.2
   target: {fileID: 0}
-  detectionRange: 10
-  hearingRange: 25
-  attackRange: 2
-  attackDamage: 15
-  attackWindup: 0.3
-  attackCooldown: 0.8
   playerHealth: {fileID: 0}
   spriteRenderer: {fileID: 1893298278871677613}
-  flashDuration: 0.1
-  originalColor: {r: 1, g: 1, b: 1, a: 1}
   agent: {fileID: 7463474867725692767}
+  room: {fileID: 0}
+  config: {fileID: 11400000, guid: 7560c43174db86949aa0effc7255875e, type: 2}
 --- !u!195 &7463474867725692767
 NavMeshAgent:
   m_ObjectHideFlags: 0

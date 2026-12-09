@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class HeadBob : MonoBehaviour
 {
-    [SerializeField] private PlayerMoovement player;
+    [SerializeField] private Player player;
 
     [Header("Bob")]
     [SerializeField] private float bobAmplitude = 0.06f;  

@@ -7,6 +7,13 @@ public class ItemInstance
     [SerializeField] private Vector2Int position;
     [SerializeField] private int id;
 
+    public ItemInstance(ItemData itemData, int id, Vector2Int position)
+    {
+        this.itemData = itemData;
+        this.id = id;
+        this.position = position;
+    }
+
     public ItemData GetItemData()
     {
         return itemData;

@@ -187,6 +187,8 @@ MonoBehaviour:
   playerCamera: {fileID: 6132660707383031224}
   interactAction: {fileID: -7385158062115660553, guid: 2eb7c75ea84e78f4ca76390c6bb2d2e5, type: 3}
   windowController: {fileID: 0}
+  inventory: {fileID: 0}
+  database: {fileID: 11400000, guid: 4c8e1874dba13cd4da210f7f3d069ed7, type: 2}
 --- !u!114 &722755660090793076
 MonoBehaviour:
   m_ObjectHideFlags: 0

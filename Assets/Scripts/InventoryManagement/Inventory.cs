@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using System;
 
 public class Inventory : MonoBehaviour
 {
@@ -7,6 +8,8 @@ public class Inventory : MonoBehaviour
     [SerializeField] private int inventoryHeight;
 
     [SerializeField] private List<ItemInstance> items = new List<ItemInstance>();
+
+    public event Action OnInventoryChanged;
 
     public List<ItemInstance> GetItems()
     {
@@ -54,13 +57,19 @@ public class Inventory : MonoBehaviour
         {
             items.Add(item);
             item.SetItemPosition(position);
+            OnInventoryChanged?.Invoke();
             return true;
         }
         return false;
     }
     public bool RemoveItem(ItemInstance item)
     {
-        return items.Remove(item);
+        bool removed = items.Remove(item);
+
+        if (removed)
+            OnInventoryChanged?.Invoke();
+
+        return removed;
     }
     public bool TransferItem(ItemInstance item, Vector2Int position, Inventory targetInventory)
     {
@@ -83,17 +92,44 @@ public class Inventory : MonoBehaviour
             return false;
 
         item.SetItemPosition(newPosition);
+
+        OnInventoryChanged?.Invoke();
         return true;
     }
 
-    //public InventorySaveData GetSaveData()
-    //{
-    //    var data = new InventorySaveData();
-    //    data.items = new ItemSaveData[items.Count];
-    //    for (int i = 0; i < items.Count; i++)
-    //    {
-    //        var itemSaveData = new ItemSaveData();
-    //        itemSaveData.itemId = 
-    //    }
-    //}
+    public InventorySaveData GetSaveData()
+    {
+        var data = new InventorySaveData();
+        data.items = new ItemSaveData[items.Count];
+        for (int i = 0; i < items.Count; i++)
+        {
+            var item = items[i];
+            var itemSaveData = new ItemSaveData();
+            itemSaveData.itemId = item.GetItemData().GetItemId();
+            itemSaveData.id = item.GetId();
+            itemSaveData.position = item.GetItemPosition();
+            data.items[i] = itemSaveData;
+        }
+        return data;
+    }
+
+    public void LoadFromSave(InventorySaveData saveData, ItemDatabase database)
+    {
+        items.Clear();
+
+        if (saveData == null || saveData.items == null)
+            return;
+
+        for (int i = 0; i < saveData.items.Length; i++) 
+        {
+            var itemSaveData = saveData.items[i];
+            ItemData itemData = database.GetItemData(itemSaveData.itemId);
+            if (itemData == null)
+                continue;
+            ItemInstance item = new ItemInstance(itemData,itemSaveData.id,itemSaveData.position);
+            if (!AddItem(item, itemSaveData.position))
+                continue;
+        }
+    }
 }
+

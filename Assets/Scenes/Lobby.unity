@@ -73253,6 +73253,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1840751806}
     - target: {fileID: 9066740538175421926, guid: 56251e01af3c7e342bd8b3814f317a17, type: 3}
+      propertyPath: inventory
+      value: 
+      objectReference: {fileID: 1840751805}
+    - target: {fileID: 9066740538175421926, guid: 56251e01af3c7e342bd8b3814f317a17, type: 3}
       propertyPath: shootSprite
       value: 
       objectReference: {fileID: 1712616912, guid: dd1cf41736ec2ce479c2c0e6b7ccc840, type: 3}

@@ -1687,6 +1687,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 8719228921325363137}
     - target: {fileID: 9066740538175421926, guid: 56251e01af3c7e342bd8b3814f317a17, type: 3}
+      propertyPath: inventory
+      value: 
+      objectReference: {fileID: 8719228921325363139}
+    - target: {fileID: 9066740538175421926, guid: 56251e01af3c7e342bd8b3814f317a17, type: 3}
       propertyPath: windowController
       value: 
       objectReference: {fileID: 307975974}

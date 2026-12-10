@@ -66,4 +66,10 @@ public class PlayerData
 
         isDead = currentHealth <= 0f;
     }
+
+    public void ResetHealth(float maxHealth)
+    {
+        currentHealth = maxHealth;
+        isDead = false;
+    }
 }

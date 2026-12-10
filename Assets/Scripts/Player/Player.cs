@@ -41,19 +41,37 @@ public class Player : MonoBehaviour
     [SerializeField] private InputActionReference interactAction;
     [SerializeField] private InventoryWindowController windowController;
 
+    [SerializeField] private Inventory inventory;
+    [SerializeField] private ItemDatabase database;
+
     private void Awake()
     {
         saveSystem = new SaveSystem();
         data = new PlayerData();
         data.Initialize(config.maxHealth);
-        var saveData = saveSystem.LoadPlayer();
+        var saveData = saveSystem.LoadGame();
+
+        if (RunManager.Instance.IsNewRun())
+        {
+            data.ResetHealth(MaxHealth);
+            SavePlayer();
+        }
+        else if (saveData != null && saveData.playerData != null)
+        {
+            data.LoadFromSave(saveData.playerData, MaxHealth);
+        }
 
         if (saveData != null)
-            data.LoadFromSave(saveData, MaxHealth);
+        {
+            inventory.LoadFromSave(saveData.playerInventory, database);
+        }
     }
 
     private void Update()
     {
+        if(Keyboard.current.lKey.wasPressedThisFrame)
+            Debug.Log(CurrentHealth);
+
         var kb = Keyboard.current;
         var mouse = Mouse.current;
 
@@ -139,7 +157,7 @@ public class Player : MonoBehaviour
 
     private void Die()
     {
-        RunManager.Instance.EndRun();
+        RunManager.Instance.EndRun(this);
     }
 
     public void SetInputEnabled(bool enabled)
@@ -183,12 +201,14 @@ public class Player : MonoBehaviour
     private void OnEnable()
     {
         interactAction.action.performed += OnInteract;
+        inventory.OnInventoryChanged += SavePlayer;
         interactAction.action.Enable();
     }
 
     private void OnDisable()
     {
         interactAction.action.performed -= OnInteract;
+        inventory.OnInventoryChanged -= SavePlayer;
         interactAction.action.Disable();
     }
 
@@ -210,10 +230,13 @@ public class Player : MonoBehaviour
             }
         }
     }
-
-    //Сохранение
     public void SavePlayer()
     {
-        saveSystem.SavePlayer(data.GetSaveData());
+        GameSaveData gameSaveData = new GameSaveData();
+
+        gameSaveData.playerData = data.GetSaveData();
+        gameSaveData.playerInventory = inventory.GetSaveData();
+
+        saveSystem.SaveGame(gameSaveData);
     }
 }

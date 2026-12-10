@@ -10,18 +10,18 @@ public class SaveSystem
         savePath = Path.Combine(Application.persistentDataPath, "save.json");
     }
 
-    public void SavePlayer(PlayerSaveData data)
+    public void SaveGame(GameSaveData data)
     {
         var json = JsonUtility.ToJson(data);
         File.WriteAllText(savePath, json);
     }
 
-    public PlayerSaveData LoadPlayer()
+    public GameSaveData LoadGame()
     {
         if (File.Exists(savePath))
         {
             var json = File.ReadAllText(savePath);
-            return JsonUtility.FromJson<PlayerSaveData>(json);
+            return JsonUtility.FromJson<GameSaveData>(json);
         }
 
         return null;

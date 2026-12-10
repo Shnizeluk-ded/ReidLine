@@ -178,7 +178,7 @@ public class Player : MonoBehaviour
         {
             if (hit.collider.TryGetComponent(out Enemy enemy))
             {
-                enemy.TakeDamage(config.damage);
+                enemy.TakeDamage(config.damage, transform);
             }
         }
     }
@@ -232,7 +232,10 @@ public class Player : MonoBehaviour
     }
     public void SavePlayer()
     {
-        GameSaveData gameSaveData = new GameSaveData();
+        GameSaveData gameSaveData = saveSystem.LoadGame();
+
+        if (gameSaveData == null)
+            gameSaveData = new GameSaveData();
 
         gameSaveData.playerData = data.GetSaveData();
         gameSaveData.playerInventory = inventory.GetSaveData();

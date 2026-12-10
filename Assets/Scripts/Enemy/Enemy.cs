@@ -14,10 +14,6 @@ public class Enemy : MonoBehaviour
     }
 
     public static event Action<Vector3> PlayerShot;
-    public static void NotifyPlayerShot(Vector3 pos) 
-    {
-        PlayerShot?.Invoke(pos);
-    }
 
     [SerializeField] private Transform target;
     [SerializeField] private Player playerHealth;
@@ -43,12 +39,6 @@ public class Enemy : MonoBehaviour
 
         agent.speed = config.chaseSpeed;
         agent.updateRotation = false;
-
-        if (target == null)
-        {
-            var player = GameObject.FindGameObjectWithTag("Player");
-            if (player != null) target = player.transform;
-        }
 
         if (playerHealth == null && target != null)
             playerHealth = target.GetComponent<Player>();
@@ -83,9 +73,12 @@ public class Enemy : MonoBehaviour
         }
     }
 
-    public void TakeDamage(float damage)
+    public void TakeDamage(float damage, Transform player)
     {
         if (data.IsDead) return;
+
+        if (target == null)
+            target = player;
 
         data.TakeDamage(damage);
         PlayDamageFlash();
@@ -102,7 +95,10 @@ public class Enemy : MonoBehaviour
             ChangeState(State.Chase);
     }
 
-    public void SetRoom(Room room) => this.room = room;
+    public void SetRoom(Room room) 
+    {
+        this.room = room;
+    }
 
     private void UpdateIdle()
     {
@@ -187,6 +183,8 @@ public class Enemy : MonoBehaviour
 
     private void PerformAttack()
     {
+        if (playerHealth == null && target != null)
+            playerHealth = target.GetComponent<Player>();
         if (playerHealth == null) return;
         if (!TargetInRange(config.attackRange)) return;
         playerHealth.TakeDamage(config.attackDamage);
@@ -219,9 +217,11 @@ public class Enemy : MonoBehaviour
         agent.isStopped = false;
     }
 
-    private bool TargetInRange(float range) =>
-        target != null && Vector3.Distance(transform.position, target.position) <= range;
-
+    private bool TargetInRange(float range)
+    {
+        return target != null && Vector3.Distance(transform.position, target.position) <= range;
+    }
+       
     private Vector3 DirectionToTarget()
     {
         if (target == null) return Vector3.zero;
@@ -252,12 +252,4 @@ public class Enemy : MonoBehaviour
         if (flashCoroutine != null) StopCoroutine(flashCoroutine);
         flashCoroutine = StartCoroutine(DamageFlash());
     }
-
-    public void SetTarget(Player player)
-{
-    if (player == null) return;
-
-    playerHealth = player;
-    target = player.transform;
-}
 }

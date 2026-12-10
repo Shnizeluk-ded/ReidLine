@@ -32,6 +32,13 @@ public class RunManager : MonoBehaviour
         SceneManager.LoadScene("Run");
     }
 
+    public void StartNewRun()
+    {
+        isNewRun = true;
+        StartRun();
+        runStarted = true;
+    }
+
     public void EndRun(Player player)
     {
         player.SavePlayer();

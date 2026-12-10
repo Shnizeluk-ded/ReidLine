@@ -71,10 +71,12 @@ public class Inventory : MonoBehaviour
 
         return removed;
     }
+    
     public bool TransferItem(ItemInstance item, Vector2Int position, Inventory targetInventory)
     {
-        if(!items.Contains(item)) return false;
-        if(targetInventory == this) return false;
+
+        if (!items.Contains(item)) return false;
+        if (targetInventory == this) return false;
 
         if (!targetInventory.AddItem(item, position))
             return false;

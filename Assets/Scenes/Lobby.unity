@@ -4247,6 +4247,54 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 118247973}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &119338954
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 119338956}
+  - component: {fileID: 119338955}
+  m_Layer: 0
+  m_Name: ContainerSaveManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &119338955
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 119338954}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8731d8312663b834b97ce00c6df55dfa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ContainerSaveManager
+  containers:
+  - {fileID: 1873080096}
+  - {fileID: 1148805261}
+  database: {fileID: 11400000, guid: 4c8e1874dba13cd4da210f7f3d069ed7, type: 2}
+--- !u!4 &119338956
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 119338954}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 2.15741, y: 0.5, z: 6.31584}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &122738181
 GameObject:
   m_ObjectHideFlags: 0
@@ -45237,6 +45285,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootContainer
   inventory: {fileID: 1148805262}
+  containerId: container_002
 --- !u!114 &1148805262
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -75028,6 +75077,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootContainer
   inventory: {fileID: 1873080095}
+  containerId: container_001
 --- !u!1 &1875105537
 GameObject:
   m_ObjectHideFlags: 0
@@ -86283,3 +86333,4 @@ SceneRoots:
   - {fileID: 1148805263}
   - {fileID: 4234619919847701886}
   - {fileID: 8827706202047395808}
+  - {fileID: 119338956}

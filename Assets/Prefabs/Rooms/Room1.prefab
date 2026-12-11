@@ -51,6 +51,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c3822b04b81347c4292490b84c5aec0b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Room
+  config: {fileID: 11400000, guid: 099fed1747557814a9e1304dd675f0cc, type: 2}
   closedWalls:
   - {fileID: 7665289000240041705}
   - {fileID: 1552007347641653933}
@@ -66,18 +67,7 @@ MonoBehaviour:
   - {fileID: 462714282607591802}
   - {fileID: 4335614685444683268}
   - {fileID: 8905785293218009124}
-  spawnPoints:
-  - {fileID: 2402919845541494278}
-  - {fileID: 2378119196755596602}
-  - {fileID: 2490421814580189099}
-  - {fileID: 3025889016412688455}
-  isStartRoom: 0
-  Distance: 0
-  SpawnPoints:
-  - {fileID: 4791223909416812215}
-  - {fileID: 5210337095940717131}
-  - {fileID: 943582051324933684}
-  - {fileID: 4223775316114738668}
+  spawnPoints: []
 --- !u!65 &3711284836248225210
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -2152,7 +2142,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4419705161884988666}
-  - component: {fileID: 2378119196755596602}
   m_Layer: 0
   m_Name: SpawnPoin (1)
   m_TagString: Untagged
@@ -2175,19 +2164,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 8130247900294273430}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2378119196755596602
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1111964598735339251}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 296fa81a856e083408ed8d79c08147fa, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemySpawnPoint
-  enemy: {fileID: 8046396782090061062, guid: e114e8d0f02c5ef48a42dbba5609b527, type: 3}
 --- !u!1 &1238753722614595840
 GameObject:
   m_ObjectHideFlags: 0
@@ -5308,7 +5284,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 332046760413666051}
-  - component: {fileID: 3025889016412688455}
   m_Layer: 0
   m_Name: SpawnPoin (3)
   m_TagString: Untagged
@@ -5331,19 +5306,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 8130247900294273430}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &3025889016412688455
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3796510055477743149}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 296fa81a856e083408ed8d79c08147fa, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemySpawnPoint
-  enemy: {fileID: 8046396782090061062, guid: e114e8d0f02c5ef48a42dbba5609b527, type: 3}
 --- !u!1 &4110590163723768418
 GameObject:
   m_ObjectHideFlags: 0
@@ -6711,7 +6673,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2682590542796940007}
-  - component: {fileID: 4223775316114738668}
   m_Layer: 0
   m_Name: SpawnPoint (3)
   m_TagString: Untagged
@@ -6734,20 +6695,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 4965802513387956360}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &4223775316114738668
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5506047521490345247}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 692ca05af608c7a4f9c873dc1bf9604f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RoomSpawnPoint
-  side: 0
-  occupied: 0
 --- !u!1 &5691921536854201617
 GameObject:
   m_ObjectHideFlags: 0
@@ -8027,7 +7974,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3896853983503993062}
-  - component: {fileID: 943582051324933684}
   m_Layer: 0
   m_Name: SpawnPoint (2)
   m_TagString: Untagged
@@ -8050,20 +7996,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 4965802513387956360}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &943582051324933684
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6876086196859799010}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 692ca05af608c7a4f9c873dc1bf9604f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RoomSpawnPoint
-  side: 2
-  occupied: 0
 --- !u!1 &7000106039090095484
 GameObject:
   m_ObjectHideFlags: 0
@@ -8073,7 +8005,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1594064499795203397}
-  - component: {fileID: 5210337095940717131}
   m_Layer: 0
   m_Name: SpawnPoint (1)
   m_TagString: Untagged
@@ -8096,20 +8027,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 4965802513387956360}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &5210337095940717131
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7000106039090095484}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 692ca05af608c7a4f9c873dc1bf9604f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RoomSpawnPoint
-  side: 1
-  occupied: 0
 --- !u!1 &7037812276911182700
 GameObject:
   m_ObjectHideFlags: 0
@@ -8189,7 +8106,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2738040409219691487}
-  - component: {fileID: 2490421814580189099}
   m_Layer: 0
   m_Name: SpawnPoin (2)
   m_TagString: Untagged
@@ -8212,19 +8128,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 8130247900294273430}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2490421814580189099
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7413157420470055724}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 296fa81a856e083408ed8d79c08147fa, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemySpawnPoint
-  enemy: {fileID: 8046396782090061062, guid: e114e8d0f02c5ef48a42dbba5609b527, type: 3}
 --- !u!1 &7435611928313570591
 GameObject:
   m_ObjectHideFlags: 0
@@ -8660,7 +8563,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5018029536834912274}
-  - component: {fileID: 4791223909416812215}
   m_Layer: 0
   m_Name: SpawnPoint
   m_TagString: Untagged
@@ -8683,20 +8585,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 4965802513387956360}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &4791223909416812215
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7924096591685057782}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 692ca05af608c7a4f9c873dc1bf9604f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RoomSpawnPoint
-  side: 3
-  occupied: 0
 --- !u!1 &8119398230466672230
 GameObject:
   m_ObjectHideFlags: 0
@@ -9480,7 +9368,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7420991982808983235}
-  - component: {fileID: 2402919845541494278}
   m_Layer: 0
   m_Name: SpawnPoin
   m_TagString: Untagged
@@ -9503,19 +9390,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 8130247900294273430}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2402919845541494278
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8693053903667759175}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 296fa81a856e083408ed8d79c08147fa, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemySpawnPoint
-  enemy: {fileID: 8046396782090061062, guid: e114e8d0f02c5ef48a42dbba5609b527, type: 3}
 --- !u!1 &8785180322806967755
 GameObject:
   m_ObjectHideFlags: 0

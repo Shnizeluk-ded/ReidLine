@@ -1796,6 +1796,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c3822b04b81347c4292490b84c5aec0b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Room
+  config: {fileID: 11400000, guid: 099fed1747557814a9e1304dd675f0cc, type: 2}
   closedWalls:
   - {fileID: 8438367109761154768}
   - {fileID: 874464420315104337}
@@ -1806,5 +1807,5 @@ MonoBehaviour:
   - {fileID: 1776238948875329169}
   - {fileID: 5920514301765869654}
   - {fileID: 1335551806894416941}
-  GridPos: {x: 0, y: 0}
-  Distance: 0
+  doors: []
+  spawnPoints: []

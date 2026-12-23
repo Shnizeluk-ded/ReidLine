@@ -5,6 +5,9 @@ using System.Collections;
 
 public class Player : MonoBehaviour
 {
+    [SerializeField] private string playerId;
+    public string PlayerId => playerId;
+
     [SerializeField] private PlayerConfig config;
 
     private PlayerData data;
@@ -49,22 +52,18 @@ public class Player : MonoBehaviour
         saveSystem = new SaveSystem();
         data = new PlayerData();
         data.Initialize(config.maxHealth);
-        var saveData = saveSystem.LoadGame();
 
         if (RunManager.Instance.IsNewRun())
-        {
-            data.ResetHealth(MaxHealth);
-            SavePlayer();
-        }
-        else if (saveData != null && saveData.playerData != null)
-        {
-            data.LoadFromSave(saveData.playerData, MaxHealth);
-        }
+            return;
 
-        if (saveData != null)
-        {
-            inventory.LoadFromSave(saveData.playerInventory, database);
-        }
+        GameSaveData saveData = saveSystem.LoadGame();
+        PlayerSaveData playerSave = saveData?.GetPlayer(playerId);
+
+        if (playerSave == null)
+            return;
+
+        data.LoadFromSave(playerSave, MaxHealth);
+        inventory.LoadFromSave(playerSave.inventory, database);
     }
 
     private void Update()
@@ -134,8 +133,6 @@ public class Player : MonoBehaviour
         if (!damageResult)
             return;
 
-        SavePlayer();
-
         if (data.IsDead)
         {
             Die();
@@ -151,7 +148,6 @@ public class Player : MonoBehaviour
         if (!healResult)
             return;
 
-        SavePlayer();
         OnHealthChanged?.Invoke(CurrentHealth, MaxHealth);
     }
 
@@ -201,14 +197,12 @@ public class Player : MonoBehaviour
     private void OnEnable()
     {
         interactAction.action.performed += OnInteract;
-        inventory.OnInventoryChanged += SavePlayer;
         interactAction.action.Enable();
     }
 
     private void OnDisable()
     {
         interactAction.action.performed -= OnInteract;
-        inventory.OnInventoryChanged -= SavePlayer;
         interactAction.action.Disable();
     }
 
@@ -230,16 +224,22 @@ public class Player : MonoBehaviour
             }
         }
     }
-    public void SavePlayer()
+    public PlayerSaveData GetSaveData()
     {
-        GameSaveData gameSaveData = saveSystem.LoadGame();
+        PlayerSaveData saveData = data.GetSaveData();
+        saveData.playerId = playerId;
+        saveData.inventory = inventory.GetSaveData();
 
-        if (gameSaveData == null)
-            gameSaveData = new GameSaveData();
+        return saveData;
+    }
 
-        gameSaveData.playerData = data.GetSaveData();
-        gameSaveData.playerInventory = inventory.GetSaveData();
+    public void LoadFromSave(PlayerSaveData saveData)
+    {
+        if (saveData == null) return;
 
-        saveSystem.SaveGame(gameSaveData);
+        data.LoadFromSave(saveData, MaxHealth);
+        inventory.LoadFromSave(saveData.inventory, database);
+
+        OnHealthChanged?.Invoke(CurrentHealth, MaxHealth);
     }
 }

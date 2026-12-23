@@ -41,8 +41,6 @@ public class RunManager : MonoBehaviour
 
     public void EndRun(Player player)
     {
-        player.SavePlayer();
-
         isNewRun = true;
         SceneManager.LoadScene("Lobby");
         runStarted = false;

@@ -16,32 +16,13 @@ public class ContainerSaveManager : MonoBehaviour
     private void Start()
     {
         if (RunManager.Instance.IsNewRun())
-        {
-            ResetSavedContainers();
             return;
-        }
 
         GameSaveData saveData = saveSystem.LoadGame();
 
         if (saveData != null)
             LoadFromSave(saveData.containers);
 
-    }
-
-    private void OnEnable()
-    {
-        foreach (var container in containers)
-        {
-            container.GetInventory().OnInventoryChanged += SaveContainers;
-        }
-    }
-
-    private void OnDisable()
-    {
-        foreach (var container in containers)
-        {
-            container.GetInventory().OnInventoryChanged -= SaveContainers;
-        }
     }
 
     public ContainerSaveData[] GetSaveData()

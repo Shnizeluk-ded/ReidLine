@@ -4,4 +4,7 @@ using UnityEngine;
 public class PlayerSaveData
 {
     public float currentHealth;
+
+    public string playerId;
+    public InventorySaveData inventory;
 }

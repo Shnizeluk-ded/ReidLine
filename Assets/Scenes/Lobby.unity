@@ -17583,6 +17583,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d51e6f4ab6552ad408040cf967767f80, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerUI
+  player: {fileID: 1840751810}
   healthText: {fileID: 1818815391}
 --- !u!1 &447081999
 GameObject:

@@ -613,12 +613,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 04e1ab461a2945343839a694872ce4c3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DungeonGenerator
-  roomPrefabs:
-  - {fileID: 3510720540222879412, guid: 3c104afbc77c7e54690ed97163faeaee, type: 3}
-  roomSize: 40
-  roomCount: 12
-  StartRoom: {fileID: 0}
-  EndRoom: {fileID: 0}
+  config: {fileID: 11400000, guid: e3f9de47899a1de40987a2c469e5ee17, type: 2}
 --- !u!1 &962822743
 GameObject:
   m_ObjectHideFlags: 0

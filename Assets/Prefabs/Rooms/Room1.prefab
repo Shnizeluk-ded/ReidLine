@@ -67,7 +67,11 @@ MonoBehaviour:
   - {fileID: 462714282607591802}
   - {fileID: 4335614685444683268}
   - {fileID: 8905785293218009124}
-  spawnPoints: []
+  spawnPoints:
+  - {fileID: 7420991982808983235}
+  - {fileID: 4419705161884988666}
+  - {fileID: 2738040409219691487}
+  - {fileID: 332046760413666051}
 --- !u!65 &3711284836248225210
 BoxCollider:
   m_ObjectHideFlags: 0

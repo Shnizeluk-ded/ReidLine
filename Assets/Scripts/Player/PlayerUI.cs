@@ -6,11 +6,14 @@ public class PlayerUI : MonoBehaviour
     [SerializeField] private Player player;
     [SerializeField] private TextMeshProUGUI healthText;
 
+    private void Start()
+    {
+        UpdateHealth(player.CurrentHealth, player.MaxHealth);
+    }
     private void OnEnable()
     {
         player.OnHealthChanged += UpdateHealth;
-
-        UpdateHealth(player.CurrentHealth, player.MaxHealth);
+        
     }
 
     private void OnDisable()

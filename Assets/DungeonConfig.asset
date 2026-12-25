@@ -13,7 +13,6 @@ MonoBehaviour:
   m_Name: DungeonConfig
   m_EditorClassIdentifier: Assembly-CSharp::DungeonConfig
   roomPrefabs:
-  - {fileID: 8245603341551279509, guid: 1b743c54086cea749a8c5eddd4e53ebb, type: 3}
   - {fileID: 3510720540222879412, guid: 3c104afbc77c7e54690ed97163faeaee, type: 3}
-  roomSize: 10
-  maxRoomCount: 10
+  roomSize: 40
+  maxRoomCount: 40

@@ -12,6 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ca75c3a07a270f14a8bc7bb7b4aeee8b, type: 3}
   m_Name: DungeonConfig
   m_EditorClassIdentifier: Assembly-CSharp::DungeonConfig
-  roomPrefabs: []
+  roomPrefabs:
+  - {fileID: 8245603341551279509, guid: 1b743c54086cea749a8c5eddd4e53ebb, type: 3}
+  - {fileID: 3510720540222879412, guid: 3c104afbc77c7e54690ed97163faeaee, type: 3}
   roomSize: 10
   maxRoomCount: 10

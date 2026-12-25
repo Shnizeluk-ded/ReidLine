@@ -14,4 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RoomConfig
   isStartRoom: 0
   maxEnemies: 5
-  enemyPrefabs: []
+  enemyPrefabs:
+  - {fileID: 8046396782090061062, guid: e114e8d0f02c5ef48a42dbba5609b527, type: 3}
